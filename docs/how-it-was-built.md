@@ -5,7 +5,7 @@ made, how it reaches the browser, and how the simulated data travel from the sim
 
 ```mermaid
 flowchart LR
-  ref["References<br/>photos · NREL OC4 · GrabCAD turbine"] --> fusion["Autodesk Fusion<br/>modelled by Python scripts"]
+  ref["References<br/>photos · NREL OC4 · GrabCAD turbine"] --> fusion["Models created in Autodesk Fusion"]
   fusion --> exp["cad/exportar_malhas_unidade_fusion.py<br/>one mesh per body"]
   exp --> glb["cad/gerar_glb_unidade.py<br/>binary glTF 2.0"]
   glb --> page["web/ pages<br/>Three.js + GLTFLoader"]
