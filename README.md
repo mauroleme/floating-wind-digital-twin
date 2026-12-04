@@ -6,8 +6,7 @@ second (wind, waves, current, turbines, platform motions, mooring-line tensions,
 pages show them in 3D. The second page follows the data of the mooring-line load cells as they travel to
 the shore by radio, with a link budget computed from first principles.
 
-> **Simulated data, with no connection to any company or real wind farm.** The values are generic and
-> plausible, not measured.
+> **Simulated data, with no connection to any company or real wind farm.**
 
 **Live demo (GitHub Pages, recorded data):**
 - the wind farm: <https://mauroleme.github.io/floating-wind-digital-twin/>
