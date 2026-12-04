@@ -61,7 +61,7 @@ def perda_espaco_livre_db(d, f_hz):
 
 
 def geometria_reflexao(h1, h2, d, k=K_PADRAO):
-    """Ponto de reflexão especular numa Terra esférica de raio k·R (solução clássica da cúbica).
+    """Ponto de reflexão especular numa Terra esférica de raio k·R
 
     Devolve None se uma das antenas fica abaixo do plano tangente (sem linha de vista sobre o mar).
     """
@@ -125,7 +125,7 @@ def perda_dois_raios_db(h1, h2, d, f_hz, k=K_PADRAO, hs_m=0.0, pol='V', gamma=No
 
 
 def perda_apontamento_db(erro_graus, hpbw_graus):
-    """Perda de ganho por desapontamento de uma antena diretiva (lóbulo principal parabólico)."""
+    """Perda de ganho de uma antena diretiva (lóbulo principal parabólico)."""
     if not hpbw_graus:
         return 0.0
     return min(12.0 * (erro_graus / hpbw_graus) ** 2, 25.0)
@@ -154,7 +154,7 @@ def taxa_lora_bps(sf, bw_hz=125e3, cr=1):
 
 
 # Ligação ascendente (sensor -> costa). Para as celulares usa-se o MCL dos estudos 3GPP:
-# a ligação fecha se  perda - G_tx - G_rx + perdas_cabos <= MCL  (MCL entre portas de antena).
+# a ligação fecha se perda - G_tx - G_rx + perdas_cabos <= MCL  (MCL entre portas de antena).
 TECNOLOGIAS = {
     'lora': {'nome': 'LoRa (EU868)', 'f_hz': 868.1e6, 'p_tx_dbm': 14.0, 'eirp_max_dbm': 16.15,
              'ciclo_trabalho': 0.01, 'g_plataforma_dbi': 3.0, 'g_costa_dbi': 8.0, 'cabos_db': 3.0},
