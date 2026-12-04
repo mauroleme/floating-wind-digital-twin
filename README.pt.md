@@ -6,8 +6,7 @@ medidas por segundo (vento, ondas, corrente, turbinas, movimento das plataformas
 cabos) e duas páginas em Three.js mostram-nas em 3D. A segunda página segue os dados das células de carga
 das amarrações no caminho até à costa, por rádio, com um balanço da ligação calculado a partir da física.
 
-> **Dados simulados, sem ligação a nenhuma empresa nem a nenhum parque real.** Os valores são genéricos e
-> plausíveis, não medidos.
+> **Dados simulados, sem ligação a nenhuma empresa nem a nenhum parque real.**
 
 **Demonstração em linha (GitHub Pages, dados gravados):**
 - o parque: <https://mauroleme.github.io/floating-wind-digital-twin/>
