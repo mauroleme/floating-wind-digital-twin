@@ -14,7 +14,7 @@ import adsk.core
 import adsk.fusion
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'malhas') if '__file__' in globals() \
-    else r'C:/Users/mauro/engineering/parque_flutuante_3d/cad/malhas'
+    else os.path.join(os.environ.get('PARQUE_CAD', os.getcwd()), 'malhas')
 EXCLUIR_COMPONENTES = {'fundo_mar'}
 EXCLUIR_CORPOS = {'corrente', 'cabo'}
 
