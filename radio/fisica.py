@@ -1,6 +1,6 @@
 """Física da ligação rádio plataforma -> costa (cenário 2, página /radio).
 
-Fonte da verdade para os números da página: a API chama estas funções; a página só desenha.
+Fontepara os números da página: a API chama estas funções e a página desenha.
 Python 3.10, só biblioteca padrão. Unidades SI (m, Hz) e dB/dBm, salvo indicação.
 
 Modelo (limites em PLANO_RADIO.md §5):
