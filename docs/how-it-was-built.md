@@ -44,8 +44,8 @@ Nothing in the model comes from a real wind farm or a company. Four kinds of pub
 
 The floating unit (platform + turbine) was modeled in **Autodesk Fusion**, both by hand and with the help of 
 Python scripts that use the **Fusion API** (`adsk.core`, `adsk.fusion`), run from *Scripts and Add-Ins*. 
-Each part is created as a component with its bodies at known coordinates, so the model can be changed by 
-editing numbers and running the script again. The page uses the same unit three times.
+When script is used, each part is created as a component with its bodies at known coordinates, so the model 
+can be changed by editing numbers and running the script again. The page uses the same unit three times.
 
 **Conventions**: metres, **Y up**, right-handed, the same as glTF and Three.js, so nothing has to be
 converted later. The origin is the centre of the column triangle, at the waterline: it is the point that
