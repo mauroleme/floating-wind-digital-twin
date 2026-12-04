@@ -40,7 +40,7 @@ Nothing in the model comes from a real wind farm or a company. Four kinds of pub
   speed 5–12 rpm, a nacelle of about 14 × 6 × 8 m, rotor tilt 5° and blade cone 3°, lowest blade tip
   22 m above the water.
 
-## 2. Modelling in Autodesk Fusion, by script
+## 2. Modelling in Autodesk Fusion
 
 The floating unit (platform + turbine) was modeled in **Autodesk Fusion**, both by hand and with the help of 
 Python scripts that use the **Fusion API** (`adsk.core`, `adsk.fusion`), run from *Scripts and Add-Ins*. 
