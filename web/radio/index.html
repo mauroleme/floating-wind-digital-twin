@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligação rádio plataforma → costa — demonstração com dados simulados</title>
+<base href="../">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="radio/radio.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body class="radio">
+<div id="cena"></div>
+
+<header id="faixa">
+  <a class="voltar" href="./" title="A página do parque (cenário 1)">← parque</a>
+  <span>Demonstração — dados simulados; modelo de propagação simplificado (<a href="#" id="ver-limites">ver limites</a>)</span>
+  <button id="b-i" class="i" title="Limites do modelo" aria-label="Limites do modelo">i</button>
+</header>
+
+<nav id="vistas" aria-label="Vistas">
+  <div class="grupo">
+    <button data-vista="percurso" class="ativo">Percurso</button>
+    <button data-vista="plataforma">Plataforma</button>
+    <button data-vista="costa">Costa</button>
+  </div>
+  <div class="grupo exagero" title="Exagero vertical: a curvatura da Terra, as alturas e a zona de Fresnel">
+    <label>escala vertical <input id="c-exagero" type="range" min="1" max="50" value="30"></label>
+    <output>×30</output>
+  </div>
+</nav>
+
+<aside id="controlos" class="painel-radio" aria-label="Ligação">
+  <div class="titulo">Ligação</div>
+  <label class="campo">Tecnologia
+    <select id="c-tec">
+      <option value="lora:7">LoRa SF7</option><option value="lora:8">LoRa SF8</option>
+      <option value="lora:9">LoRa SF9</option><option value="lora:10">LoRa SF10</option>
+      <option value="lora:11">LoRa SF11</option><option value="lora:12" selected>LoRa SF12</option>
+      <option value="nbiot">NB-IoT</option><option value="ltem">LTE-M</option><option value="lte">4G (LTE)</option>
+    </select>
+  </label>
+  <label class="campo">Gateway na plataforma <output id="o-hplat">100 m</output>
+    <input id="c-hplat" type="range" min="5" max="100" value="100">
+  </label>
+  <div class="botoes">
+    <button data-hplat="15">convés (15 m)</button><button data-hplat="100">nacelle (100 m)</button>
+  </div>
+  <label class="campo">Mastro na costa <output id="o-hcosta">30 m</output>
+    <input id="c-hcosta" type="range" min="10" max="100" value="30">
+  </label>
+  <label class="campo">Distância à costa <output id="o-d">18 km</output>
+    <input id="c-d" type="range" min="10" max="60" step="1" value="18">
+  </label>
+  <div class="botoes">
+    <button data-d="18">18 km</button><button data-d="30">30 km</button>
+  </div>
+  <div class="linha"><span title="Fator k do raio efetivo da Terra (refração)">Fator k</span>
+    <span class="grupo"><button data-k="2/3">2/3</button><button data-k="4/3" class="ativo">4/3</button><button data-k="inf">∞</button></span>
+  </div>
+  <div class="linha"><span>Polarização</span>
+    <span class="grupo"><button data-pol="V" class="ativo">V</button><button data-pol="H">H</button></span>
+  </div>
+  <div class="linha"><span>Antena da plataforma</span>
+    <span class="grupo"><button data-antena="omni" class="ativo" title="omni de 3 dBi">omni</button><button data-antena="yagi" title="Yagi fixa no topo da torre, apontada à costa">Yagi</button></span>
+  </div>
+  <div id="o-antena" class="nota" hidden></div>
+</aside>
+
+<aside id="balanco" class="painel-radio" aria-label="Balanço da ligação">
+  <div class="titulo" id="b-titulo">Balanço da ligação · plataforma → costa, 18 km</div>
+  <table id="b-tabela"></table>
+  <div id="b-aviso"></div>
+  <div id="b-nota"></div>
+  <div id="b-entradas"></div>
+</aside>
+
+<figure id="grafico" class="painel-radio">
+  <figcaption class="titulo">Perda × distância</figcaption>
+  <canvas></canvas>
+</figure>
+
+<aside id="registo" class="painel-radio" aria-label="Pacotes">
+  <div class="titulo">Pacotes dos sensores de força da T2</div>
+  <div id="r-proximo">—</div>
+  <ul></ul>
+</aside>
+
+<div id="limites" class="painel-radio" hidden role="dialog" aria-label="Limites do modelo">
+  <button class="fechar" title="Fechar">×</button>
+  <div class="titulo">Limites do modelo</div>
+  <ul>
+    <li><b>Só linha de vista.</b> Com folga de Fresnel abaixo de 0,6 o resultado é otimista (falta a difração);
+      sem linha de vista: «fora do modelo».</li>
+    <li><b>Sem conduta de evaporação nem desvanecimento:</b> recomenda-se uma margem de pelo menos 10 dB.</li>
+    <li><b>Celulares pelo MCL</b> (NB-IoT 164 dB, LTE-M 155,7 dB, LTE 140,7 dB; estação base de 17 dBi).
+      As antenas reais apontam para terra: no mar, a margem real é menor.</li>
+  </ul>
+  <details>
+    <summary>Mais detalhes</summary>
+    <p>Terra esférica de raio k·R; raio direto e raio refletido no mar (Fresnel da água do mar, divergência,
+      rugosidade de Miller-Brown com σh = Hs/4); crista das ondas a Hs/2; maré η = 1,5·cos(2πt / 12,42 h), que
+      baixa a antena da costa. Os sensores vão por cabo porque a água salgada absorve o rádio.
+      Antena da plataforma: omni de 3 dBi, ou Yagi (10 dBi e HPBW de 50° a 800–870 MHz; 12 dBi e 35° a
+      1800 MHz) fixa no topo da torre, com o erro de apontamento que lhe dá o movimento da plataforma.
+      Física em <code>radio/fisica.py</code> (com servidor) ou na sua tradução, <code>web/radio/fisica.js</code>
+      (sem servidor).</p>
+  </details>
+</div>
+
+<div id="etiquetas"></div>
+<div id="ajuda">arrastar: rodar · roda: aproximar · botão direito: deslocar</div>
+<div id="carregar">A carregar a cena…</div>
+
+<script type="module" src="radio/js/principal.js"></script>
+</body>
+</html>

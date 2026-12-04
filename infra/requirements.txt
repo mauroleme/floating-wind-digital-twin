@@ -1,0 +1,12 @@
+# Pacotes do gerador, da API e dos testes (Python 3.10 ou mais recente):  python -m pip install -r infra/requirements.txt
+# Versões de 4/12/2026; numpy, scipy e pandas são as últimas que ainda suportam o Python 3.10.
+# Recriar o .venv: ver «Python» no README.md.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+influxdb-client==1.50.0
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pytest==9.2.0
+playwright==1.65.3

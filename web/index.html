@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parque eólico flutuante — demonstração com dados simulados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="cena"></div>
+
+<header id="faixa"><span id="faixa-texto">Parque eólico flutuante — demonstração com dados simulados</span>
+  <a class="ir-radio" href="radio/" title="A ligação rádio dos sensores das amarrações até à costa (cenário 2)">ligação rádio →</a></header>
+
+<nav id="vistas" aria-label="Vistas">
+  <div class="grupo">
+    <button data-vista="parque" class="ativo">Parque</button>
+    <button data-vista="turbina">Turbina</button>
+    <button data-vista="nacelle">Nacelle</button>
+    <button data-vista="submersa">Submersa</button>
+  </div>
+  <div class="grupo turbinas">
+    <button data-turbina="T1">T1</button>
+    <button data-turbina="T2" class="ativo">T2</button>
+    <button data-turbina="T3">T3</button>
+  </div>
+  <div class="grupo" title="Casca da nacelle">
+    <button data-casca="inteira" class="ativo">Inteira</button>
+    <button data-casca="corte">Corte</button>
+    <button data-casca="translucida">Translúcida</button>
+  </div>
+  <div class="grupo">
+    <button id="b-temperatura" title="Pintar as peças da nacelle pela temperatura">Temperatura</button>
+  </div>
+</nav>
+
+<div id="opacidade" hidden>
+  <label>Opacidade da casca <input type="range" min="5" max="90" value="30"></label> <output>30 %</output>
+</div>
+
+<div id="legenda" hidden>
+  <div class="titulo">Temperatura das peças da nacelle</div>
+  <div class="barra"></div>
+  <div class="escala"><span class="min"></span><span class="max"></span></div>
+  <div class="nota">cinzento: peça sem medida de temperatura</div>
+</div>
+
+<aside id="painel" aria-label="Parque">
+  <div class="titulo">Parque</div>
+  <dl>
+    <dt>Potência</dt><dd id="p-total">—</dd>
+    <dt>Energia hoje</dt><dd id="p-energia">—</dd>
+    <dt>Disponibilidade</dt><dd id="p-disp">—</dd>
+    <dt>Vento</dt><dd id="p-vento">—</dd>
+    <dt>Ondas</dt><dd id="p-ondas">—</dd>
+  </dl>
+  <ul id="p-turbinas"></ul>
+  <section id="cenarios" aria-label="Cenários">
+    <div class="titulo">Cenário <span class="nota" title="o gerador é um só: quem tiver a página aberta vê o mesmo">· para todos</span></div>
+    <div class="botoes"></div>
+    <div class="linha">
+      <label>durante <select id="c-minutos"></select> min</label>
+      <button id="c-normal">Voltar ao normal</button>
+    </div>
+    <div id="c-estado">normal: sem cenário</div>
+  </section>
+  <div id="p-estado">à espera de dados</div>
+  <div class="modelo">modelo: <span id="modelo">—</span></div>
+</aside>
+
+<svg id="linhas"></svg>
+<div id="cartoes"></div>
+<div id="dica" hidden></div>
+<div id="ajuda">arrastar: rodar · roda: aproximar · botão direito: deslocar · clicar numa peça: dados · Esc: fechar</div>
+<div id="carregar">A carregar a cena…</div>
+
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

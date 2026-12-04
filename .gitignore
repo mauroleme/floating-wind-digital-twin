@@ -1,0 +1,22 @@
+# Referências e modelos de terceiros (direitos de autor): ficam só no PC
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/*.step
+/*.stp
+/*.zip
+cad/terceiros/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Segredos e dados locais
+*.env
+segredos/
+*.log
+cad/malhas/
+
+testes/capturas/

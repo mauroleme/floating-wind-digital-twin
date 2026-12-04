@@ -1,0 +1,81 @@
+/* página do cenário 2 (ligação rádio); por cima de estilo.css, com as mesmas variáveis e o mesmo vidro */
+body.radio #faixa { display: flex; align-items: center; justify-content: center; gap: 12px; }
+#faixa a { color: var(--acento); }
+#faixa .voltar { position: absolute; left: 14px; text-decoration: none; }
+#faixa .i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--acento); background: none;
+  color: var(--acento); font: italic 600 12px Georgia, serif; cursor: pointer; padding: 0; line-height: 18px; }
+#faixa .i:hover { background: rgba(127, 211, 255, 0.2); }
+
+body.radio #vistas .exagero { align-items: center; gap: 6px; padding: 0 10px; color: var(--suave); font-size: 12px; }
+body.radio #vistas .exagero input { width: 110px; vertical-align: middle; accent-color: var(--acento); }
+body.radio #vistas .exagero output { color: var(--texto); min-width: 30px; }
+
+.painel-radio { position: fixed; z-index: 5; padding: 9px 12px 9px; background: var(--vidro);
+  border: 1px solid var(--borda); border-radius: 12px;
+  backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); }
+.painel-radio .titulo { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px;
+  color: var(--suave); margin-bottom: 6px; }
+
+#controlos { left: 12px; top: 48px; width: 236px; font-size: 12px; }
+#controlos .campo { display: block; margin: 6px 0 2px; color: var(--suave); }
+#controlos .campo output { float: right; color: var(--texto); }
+#controlos select { display: block; width: 100%; margin-top: 3px; background: rgba(0, 0, 0, 0.25); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: 6px; font: inherit; padding: 2px 4px; }
+#controlos select option { color: #111; }
+#controlos input[type=range] { display: block; width: 100%; accent-color: var(--acento); }
+#controlos .linha { display: flex; justify-content: space-between; align-items: center; margin: 7px 0; color: var(--suave); }
+#controlos .botoes { display: flex; gap: 4px; margin: 2px 0 4px; }
+#controlos button, #limites .fechar { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--borda);
+  border-radius: 7px; color: var(--texto); font: inherit; font-size: 12px; padding: 2px 7px; cursor: pointer; }
+#controlos .botoes button { flex: 1; }
+#controlos .grupo { display: inline-flex; }
+#controlos .grupo button { border-radius: 0; margin-left: -1px; min-width: 32px; }
+#controlos .grupo button:first-child { border-radius: 7px 0 0 7px; }
+#controlos .grupo button:last-child { border-radius: 0 7px 7px 0; }
+#controlos button:hover { background: rgba(255, 255, 255, 0.16); }
+#controlos button.ativo { background: rgba(127, 211, 255, 0.32); border-color: var(--acento); }
+
+#balanco { right: 12px; top: 92px; width: 318px; font-size: 12px; max-height: calc(100vh - 360px); overflow-y: auto; }
+#b-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#b-tabela td { padding: 1px 0; }
+#b-tabela td:first-child { color: var(--suave); }
+#b-tabela td:last-child { text-align: right; white-space: nowrap; }
+#b-tabela tr.seccao td { padding-top: 6px; color: var(--acento); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+#b-tabela tr.destaque td { font-weight: 600; font-size: 13px; }
+.bom { color: #4cd08a; } .aviso { color: #ffc14d; } .mau { color: #ff6b5b; }
+#b-aviso { margin-top: 6px; font-size: 12px; }
+#b-entradas { margin-top: 6px; font-size: 11px; color: var(--suave); line-height: 1.35; }
+
+#grafico { right: 12px; bottom: 12px; width: 430px; margin: 0; }
+#grafico canvas { display: block; width: 100%; height: 210px; background: rgba(0, 0, 0, 0.18); border-radius: 6px; }
+
+#registo { left: 12px; bottom: 12px; width: 350px; font-size: 11.5px; }
+#r-proximo { color: var(--suave); margin-bottom: 4px; }
+#registo ul { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; max-height: 110px; overflow: hidden; }
+#registo li { padding: 1px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+#registo li.perdido { color: var(--mal); }
+
+#limites { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(470px, 92vw); z-index: 9; font-size: 13px;
+  background: rgba(12, 24, 31, 0.86); line-height: 1.45; padding: 12px 16px; }
+#limites ul { margin: 4px 0; padding-left: 18px; }
+#limites li { margin: 6px 0; }
+#limites details { margin-top: 6px; color: var(--suave); font-size: 12px; }
+#limites summary { cursor: pointer; color: var(--acento); }
+#limites details p { margin: 4px 0 0; }
+#limites .fechar { position: absolute; right: 10px; top: 8px; font-size: 15px; }
+
+#etiquetas { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.etiqueta { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font-size: 11px;
+  padding: 2px 7px; border-radius: 7px; background: var(--vidro-forte); border: 1px solid var(--borda); color: var(--texto); }
+.etiqueta.pacote { border-color: var(--acento); font-size: 12px; }
+.etiqueta.pacote.perdido { border-color: var(--mal); color: var(--mal); }
+
+body.radio #ajuda { right: 456px; }
+
+@media (max-width: 1100px) {
+  #balanco { width: 270px; }
+  #grafico { width: 330px; }
+}
+#controlos .nota { font-size: 11px; color: var(--suave); margin: -2px 0 4px; }
+#b-tabela small.aviso { color: #ffd166; }
+#b-nota { font-size: 11px; color: var(--suave); margin-top: 4px; line-height: 1.35; }

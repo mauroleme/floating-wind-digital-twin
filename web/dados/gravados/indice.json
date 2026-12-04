@@ -1,0 +1,59 @@
+{
+ "versao": 1,
+ "semente": 7,
+ "minutos": 20.0,
+ "cenarios": [
+  {
+   "nome": "normal",
+   "rotulo": "Normal",
+   "descricao": "o tempo do próprio gerador: vento e mar a variar à volta da média",
+   "ficheiro": "normal.json",
+   "n": 1200,
+   "bytes": 466258,
+   "medias": {
+    "vento": 8.28,
+    "hs": 2.35,
+    "p_mw": 8.47
+   }
+  },
+  {
+   "nome": "nominal",
+   "rotulo": "Vento nominal",
+   "descricao": "vento de 14 m/s, acima do nominal: as três turbinas à potência nominal",
+   "ficheiro": "nominal.json",
+   "n": 1200,
+   "bytes": 452758,
+   "medias": {
+    "vento": 14.05,
+    "hs": 3.39,
+    "p_mw": 25.14
+   }
+  },
+  {
+   "nome": "tempestade",
+   "rotulo": "Tempestade",
+   "descricao": "vento de 34 m/s e ondas de 8 m: as turbinas param por vento forte e as amarrações chegam perto do limite",
+   "ficheiro": "tempestade.json",
+   "n": 1200,
+   "bytes": 466464,
+   "medias": {
+    "vento": 34.28,
+    "hs": 8.0,
+    "p_mw": 0.0
+   }
+  },
+  {
+   "nome": "calmaria",
+   "rotulo": "Calmaria",
+   "descricao": "vento de 1,5 m/s e mar quase chão: as turbinas param à espera de vento",
+   "ficheiro": "calmaria.json",
+   "n": 1200,
+   "bytes": 392805,
+   "medias": {
+    "vento": 1.53,
+    "hs": 0.41,
+    "p_mw": 0.0
+   }
+  }
+ ]
+}
