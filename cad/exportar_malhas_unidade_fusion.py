@@ -1,6 +1,6 @@
 """Exporta as malhas da unidade flutuante a partir do Fusion, com a hierarquia e os pivôs.
 
-Corre DENTRO do Fusion (MCP ou Scripts and Add-Ins), com o documento «unidade_flutuante» ativo.
+Corre dentro do Fusion (Utilities › Scripts and Add-Ins), com o documento «unidade_flutuante» ativo.
 Escreve em cad/malhas/: manifesto.json (árvore de ocorrências, matrizes locais, corpos, cores) e, por
 corpo, <id>.pos / <id>.nrm (float32, cm) e <id>.idx (uint32). Depois: python cad/gerar_glb_unidade.py.
 
