@@ -4,8 +4,8 @@ Corre duas vezes: com o GLB do PC (`web/modelos/unidade_flutuante.glb`) e com as
 (`?modelo=formas`). Confirma que carrega sem erros na consola; que o modelo tem os nomes, as origens e
 as medidas de cad/MODELO_3D.md; que a catenária da página é a do gerador e bate com a tensão do sensor;
 que os cartões de clique, as vistas e a vista submersa funcionam; e os modos da nacelle da fase 4
-(corte, translúcida, temperatura). Grava capturas em testes/capturas/. Não mede desempenho (CLAUDE.md,
-restrição 7).
+(corte, translúcida, temperatura). Grava capturas em testes/capturas/. Não mede desempenho (com WebGL
+por software não teria significado).
 """
 import json
 from pathlib import Path

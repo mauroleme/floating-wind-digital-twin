@@ -76,6 +76,34 @@ Pormenores: [docs/architecture.md](docs/architecture.md).
 Pormenores e referências: [docs/models.md](docs/models.md) e [docs/radio-link.md](docs/radio-link.md).
 Como usar as páginas: [docs/user-guide.md](docs/user-guide.md).
 
+## Como foi feito
+
+```mermaid
+flowchart LR
+  ref["Fotografias · NREL OC4 · turbina do GrabCAD"] --> fusion["Autodesk Fusion<br/>scripts da API em Python"]
+  fusion --> glb["Malhas por corpo →<br/>glTF binário (numpy)"]
+  fusion --> step["STEP AP214"]
+  glb --> page["Páginas Three.js"]
+  sim["Simulador em Python, 1 Hz"] --> influx[("InfluxDB")]
+  influx --> api["FastAPI"] --> page
+  influx --> grafana["Grafana"]
+```
+
+- A unidade flutuante foi modelada no **Autodesk Fusion** por scripts em Python, com as proporções da
+  OC4 DeepCwind e uma turbina do GrabCAD escalada para um rotor de 164 m; cada peça móvel é um componente
+  com a origem no seu pivô.
+- Um script corrido dentro do Fusion exporta uma malha por corpo; o `cad/gerar_glb_unidade.py` escreve o
+  **glTF binário** diretamente com numpy, um nó por componente, com os campos de dados de cada peça nos
+  `extras` do glTF.
+- A página 3D carrega-o com o `GLTFLoader` do Three.js, usa-o três vezes e anima cada nó com um só
+  ângulo. Em `cad/step/` está um STEP (AP214) da unidade, sem as peças do GrabCAD.
+- O simulador escreve 130 campos por segundo no **InfluxDB**; a **FastAPI** serve o último segundo, o
+  histórico, os cenários e o balanço da ligação rádio (do `radio/fisica.py`), e também as páginas.
+- No GitHub Pages, as mesmas páginas usam gravações e uma tradução para JavaScript da física do rádio,
+  testada contra a de Python.
+
+A história completa (em inglês): [docs/how-it-was-built.md](docs/how-it-was-built.md).
+
 ## Como correr
 
 ### Só as páginas (sem base de dados)

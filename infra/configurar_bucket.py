@@ -1,4 +1,4 @@
-"""Põe a retenção do bucket em 30 dias (PLANO §4; CLAUDE.md, restrição 5). Idempotente.
+"""Põe a retenção do bucket em 30 dias (PLANO §4), para a base não crescer sem limite. Idempotente.
 
     python infra\\configurar_bucket.py
 
