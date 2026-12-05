@@ -80,7 +80,7 @@ Como usar as páginas: [docs/user-guide.md](docs/user-guide.md).
 
 ```mermaid
 flowchart LR
-  ref["Fotografias · NREL OC4 · turbina do GrabCAD"] --> fusion["Autodesk Fusion<br/>scripts da API em Python"]
+  ref["Fotografias · NREL OC4 · turbina do GrabCAD"] --> fusion["desenhos no Autodesk Fusion"]
   fusion --> glb["Malhas por corpo →<br/>glTF binário (numpy)"]
   fusion --> step["STEP AP214"]
   glb --> page["Páginas Three.js"]
@@ -89,7 +89,7 @@ flowchart LR
   influx --> grafana["Grafana"]
 ```
 
-- A unidade flutuante foi modelada no **Autodesk Fusion** por scripts em Python, com as proporções da
+- A unidade flutuante foi modelada no **Autodesk Fusion**, com as proporções da
   OC4 DeepCwind e uma turbina do GrabCAD escalada para um rotor de 164 m; cada peça móvel é um componente
   com a origem no seu pivô.
 - Um script corrido dentro do Fusion exporta uma malha por corpo; o `cad/gerar_glb_unidade.py` escreve o
