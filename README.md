@@ -86,7 +86,7 @@ flowchart LR
   influx --> grafana["Grafana"]
 ```
 
-- The floating unit was modelled in **Autodesk Fusion** by Python scripts, with OC4 DeepCwind proportions
+- The floating unit was modelled in **Autodesk Fusion**, with OC4 DeepCwind proportions
   and a GrabCAD turbine scaled to a 164 m rotor; every moving part is a component whose origin is its pivot.
 - A script inside Fusion exports one mesh per body; `cad/gerar_glb_unidade.py` writes the **binary glTF**
   itself with numpy, one node per component, with each part's data fields in the glTF `extras`.
