@@ -77,7 +77,7 @@ How to use the pages: [docs/user-guide.md](docs/user-guide.md).
 
 ```mermaid
 flowchart LR
-  ref["Photos · NREL OC4 · GrabCAD turbine"] --> fusion["Autodesk Fusion<br/>Python API scripts"]
+  ref["Photos · NREL OC4 · GrabCAD turbine"] --> fusion["Autodesk Fusion"]
   fusion --> glb["Meshes per body →<br/>binary glTF (numpy)"]
   fusion --> step["STEP AP214"]
   glb --> page["Three.js pages"]
